@@ -1,0 +1,48 @@
+{
+  "name": "@vylth/flow",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for Vylth Flow — self-custody crypto payment processing",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "keywords": [
+    "crypto",
+    "payments",
+    "bitcoin",
+    "ethereum",
+    "self-custody",
+    "payment-gateway",
+    "vylth",
+    "flow"
+  ],
+  "author": "Vylth <dev@vylth.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VYLTH/flow-js"
+  },
+  "homepage": "https://flow.vylth.com",
+  "devDependencies": {
+    "@types/node": "^25.4.0",
+    "tsup": "^8.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.0.0"
+  }
+}

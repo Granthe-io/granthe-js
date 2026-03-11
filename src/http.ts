@@ -1,0 +1,151 @@
+/**
+ * HTTP transport layer with retry logic.
+ * Uses native fetch (Node 18+ and all browsers).
+ */
+
+import {
+  AuthenticationError,
+  FlowError,
+  NotFoundError,
+  RateLimitError,
+  ServerError,
+  ValidationError,
+} from "./errors";
+
+const MAX_RETRIES = 3;
+const RETRY_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+export class HttpClient {
+  private baseUrl: string;
+  private headers: Record<string, string>;
+  private timeout: number;
+
+  constructor(apiKey: string, baseUrl: string, timeout: number) {
+    this.baseUrl = baseUrl;
+    this.timeout = timeout;
+    this.headers = {
+      "X-API-Key": apiKey,
+      "Content-Type": "application/json",
+      "User-Agent": "@vylth/flow/0.1.0",
+    };
+  }
+
+  async request<T = unknown>(method: string, path: string, options?: {
+    body?: unknown;
+    params?: Record<string, string | number | undefined>;
+  }): Promise<T> {
+    let url = `${this.baseUrl}${path}`;
+
+    if (options?.params) {
+      const search = new URLSearchParams();
+      for (const [key, val] of Object.entries(options.params)) {
+        if (val !== undefined) search.set(key, String(val));
+      }
+      const qs = search.toString();
+      if (qs) url += `?${qs}`;
+    }
+
+    let lastError: Error | null = null;
+
+    for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), this.timeout);
+
+        const response = await fetch(url, {
+          method,
+          headers: this.headers,
+          body: options?.body ? JSON.stringify(options.body) : undefined,
+          signal: controller.signal,
+        });
+
+        clearTimeout(timer);
+
+        if (RETRY_STATUSES.has(response.status) && attempt < MAX_RETRIES - 1) {
+          const wait = Math.pow(2, attempt) * 500;
+          if (response.status === 429) {
+            const retryAfter = response.headers.get("Retry-After");
+            if (retryAfter) {
+              await sleep(parseFloat(retryAfter) * 1000);
+              continue;
+            }
+          }
+          await sleep(wait);
+          continue;
+        }
+
+        if (!response.ok) {
+          await throwForStatus(response);
+        }
+
+        if (response.status === 204) return null as T;
+        return (await response.json()) as T;
+      } catch (err) {
+        if (err instanceof FlowError) throw err;
+        lastError = err as Error;
+        if (attempt < MAX_RETRIES - 1) {
+          await sleep(Math.pow(2, attempt) * 500);
+          continue;
+        }
+      }
+    }
+
+    throw new FlowError(
+      `Connection error: ${lastError?.message ?? "Unknown"}`,
+      "network_error",
+    );
+  }
+
+  get<T = unknown>(path: string, params?: Record<string, string | number | undefined>): Promise<T> {
+    return this.request<T>("GET", path, { params });
+  }
+
+  post<T = unknown>(path: string, body?: unknown): Promise<T> {
+    return this.request<T>("POST", path, { body });
+  }
+
+  put<T = unknown>(path: string, body?: unknown): Promise<T> {
+    return this.request<T>("PUT", path, { body });
+  }
+
+  patch<T = unknown>(path: string, body?: unknown): Promise<T> {
+    return this.request<T>("PATCH", path, { body });
+  }
+
+  delete<T = unknown>(path: string): Promise<T> {
+    return this.request<T>("DELETE", path);
+  }
+}
+
+async function throwForStatus(response: Response): Promise<never> {
+  let body: Record<string, unknown>;
+  try {
+    body = await response.json();
+  } catch {
+    body = { detail: await response.text() };
+  }
+
+  const message = String(
+    body.detail ?? body.message ?? body.error ?? JSON.stringify(body),
+  );
+
+  switch (response.status) {
+    case 401:
+      throw new AuthenticationError(message);
+    case 404:
+      throw new NotFoundError(message);
+    case 422:
+      throw new ValidationError(message, (body.errors as Record<string, string>[]) ?? []);
+    case 429: {
+      const retryAfter = response.headers.get("Retry-After");
+      throw new RateLimitError(message, retryAfter ? parseFloat(retryAfter) : undefined);
+    }
+    default:
+      if (response.status >= 500) throw new ServerError(message);
+      throw new FlowError(message, body.code as string | undefined, response.status);
+  }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
