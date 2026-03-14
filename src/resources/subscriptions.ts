@@ -8,7 +8,9 @@ export class Subscriptions {
   }
 
   async listPlans(params?: { active?: boolean; limit?: number; offset?: number }): Promise<Record<string, unknown>> {
-    return this.http.get("/merchants/me/subscription-plans", params);
+    const query: Record<string, string | number | undefined> = { limit: params?.limit, offset: params?.offset };
+    if (params?.active !== undefined) query.active = String(params.active);
+    return this.http.get("/merchants/me/subscription-plans", query);
   }
 
   async updatePlan(planId: string, params: Record<string, unknown>): Promise<Record<string, unknown>> {

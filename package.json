@@ -1,6 +1,6 @@
 {
   "name": "@vylth/flow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official TypeScript SDK for Vylth Flow — self-custody crypto payment processing",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
