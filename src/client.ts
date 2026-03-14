@@ -4,6 +4,9 @@ import { Payouts } from "./resources/payouts";
 import { Swaps } from "./resources/swaps";
 import { Wallets } from "./resources/wallets";
 import { Webhooks } from "./resources/webhooks";
+import { PaymentLinks } from "./resources/payment-links";
+import { Subscriptions } from "./resources/subscriptions";
+import { Teams } from "./resources/teams";
 import type { FlowConfig } from "./types";
 
 const DEFAULT_BASE_URL = "https://flow.vylth.com/api/flow";
@@ -30,6 +33,9 @@ export class Flow {
   readonly wallets: Wallets;
   readonly swaps: Swaps;
   readonly webhooks: Webhooks;
+  readonly paymentLinks: PaymentLinks;
+  readonly subscriptions: Subscriptions;
+  readonly teams: Teams;
 
   constructor(config: FlowConfig) {
     if (!config.apiKey) {
@@ -47,5 +53,8 @@ export class Flow {
     this.wallets = new Wallets(http);
     this.swaps = new Swaps(http);
     this.webhooks = new Webhooks(config.webhookSecret ?? "");
+    this.paymentLinks = new PaymentLinks(http);
+    this.subscriptions = new Subscriptions(http);
+    this.teams = new Teams(http);
   }
 }
