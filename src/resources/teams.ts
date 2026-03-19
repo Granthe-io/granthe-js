@@ -3,15 +3,15 @@ import type { HttpClient } from "../http";
 export class Teams {
   constructor(private http: HttpClient) {}
 
-  async getTeam(): Promise<Record<string, unknown>> {
+  async get(): Promise<Record<string, unknown>> {
     return this.http.get("/merchants/me/team");
   }
 
-  async getMyRole(): Promise<Record<string, unknown>> {
+  async myRole(): Promise<Record<string, unknown>> {
     return this.http.get("/merchants/me/team/my-role");
   }
 
-  async invite(email: string, role: string = "view_only"): Promise<Record<string, unknown>> {
+  async invite(email: string, role: string): Promise<Record<string, unknown>> {
     return this.http.post("/merchants/me/team/invite", { email, role });
   }
 
