@@ -1,5 +1,5 @@
 /** Invoice status. */
-export type InvoiceStatus = "pending" | "paid" | "expired" | "cancelled" | "underpaid" | "overpaid";
+export type InvoiceStatus = "created" | "pending" | "paid" | "expired" | "cancelled" | "underpaid" | "overpaid";
 
 /** Payout status. */
 export type PayoutStatus = "pending" | "processing" | "completed" | "failed" | "cancelled";

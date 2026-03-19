@@ -26,7 +26,7 @@ export class HttpClient {
     this.headers = {
       "X-API-Key": apiKey,
       "Content-Type": "application/json",
-      "User-Agent": "@vylth/flow/0.3.2",
+      "User-Agent": "@vylth/flow/0.3.3",
     };
     if (apiSecret) this.headers["X-API-Secret"] = apiSecret;
   }
