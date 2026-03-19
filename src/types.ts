@@ -128,6 +128,7 @@ export interface ListParams {
 /** Flow client configuration. */
 export interface FlowConfig {
   apiKey: string;
+  apiSecret?: string;
   webhookSecret?: string;
   baseUrl?: string;
   timeout?: number;

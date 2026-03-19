@@ -46,6 +46,7 @@ export class Flow {
       config.apiKey,
       config.baseUrl ?? DEFAULT_BASE_URL,
       config.timeout ?? DEFAULT_TIMEOUT,
+      config.apiSecret,
     );
 
     this.invoices = new Invoices(http);

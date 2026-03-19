@@ -20,14 +20,15 @@ export class HttpClient {
   private headers: Record<string, string>;
   private timeout: number;
 
-  constructor(apiKey: string, baseUrl: string, timeout: number) {
+  constructor(apiKey: string, baseUrl: string, timeout: number, apiSecret?: string) {
     this.baseUrl = baseUrl;
     this.timeout = timeout;
     this.headers = {
       "X-API-Key": apiKey,
       "Content-Type": "application/json",
-      "User-Agent": "@vylth/flow/0.3.0",
+      "User-Agent": "@vylth/flow/0.3.2",
     };
+    if (apiSecret) this.headers["X-API-Secret"] = apiSecret;
   }
 
   async request<T = unknown>(method: string, path: string, options?: {
