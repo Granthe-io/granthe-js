@@ -28,9 +28,9 @@ export class Webhooks {
 
     return {
       id: data.id ?? "",
-      type: data.type ?? data.event ?? "",
+      type: data.event ?? data.type ?? "",
       data: data.data ?? {},
-      created_at: data.created_at,
+      created_at: data.timestamp ?? data.created_at,
     };
   }
 
