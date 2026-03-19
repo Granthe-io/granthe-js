@@ -26,7 +26,7 @@ export class HttpClient {
     this.headers = {
       "X-API-Key": apiKey,
       "Content-Type": "application/json",
-      "User-Agent": "@vylth/flow/0.1.0",
+      "User-Agent": "@vylth/flow/0.3.0",
     };
   }
 
