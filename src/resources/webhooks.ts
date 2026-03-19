@@ -49,7 +49,7 @@ export class Webhooks {
     if (typeof process !== "undefined" && process.versions?.node) {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const nodeCrypto = require("node:crypto") as typeof import("node:crypto");
-      return nodeCrypto.createHmac("sha256", this.secret).update(payload).digest("hex");
+      return "sha256=" + nodeCrypto.createHmac("sha256", this.secret).update(payload).digest("hex");
     }
 
     // Browser / Edge runtime (SubtleCrypto)
@@ -62,7 +62,7 @@ export class Webhooks {
       ["sign"],
     );
     const sig = await crypto.subtle.sign("HMAC", key, payload.buffer as ArrayBuffer);
-    return Array.from(new Uint8Array(sig))
+    return "sha256=" + Array.from(new Uint8Array(sig))
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
   }
