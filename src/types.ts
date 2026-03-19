@@ -1,5 +1,13 @@
 /** Invoice status. */
-export type InvoiceStatus = "created" | "pending" | "paid" | "expired" | "cancelled" | "underpaid" | "overpaid";
+export type InvoiceStatus =
+  | "created"
+  | "pending"
+  | "confirming"
+  | "completed"
+  | "expired"
+  | "underpaid"
+  | "overpaid"
+  | "failed";
 
 /** Payout status. */
 export type PayoutStatus = "pending" | "processing" | "completed" | "failed" | "cancelled";
@@ -11,46 +19,62 @@ export type SwapStatus = "pending" | "processing" | "completed" | "failed";
 export interface Invoice {
   id: string;
   merchant_id: string;
-  amount: number;
-  currency: string;
-  network: string;
+  fiat_amount: number;
+  fiat_currency: string;
   status: InvoiceStatus;
-  wallet_address?: string;
-  description?: string;
+  network?: string;
+  crypto_currency?: string;
+  crypto_amount?: number;
+  deposit_address?: string;
   customer_email?: string;
+  customer_name?: string;
+  merchant_order_id?: string;
   callback_url?: string;
+  return_url?: string;
   metadata?: Record<string, unknown>;
   payment_url?: string;
   tx_hash?: string;
-  paid_amount?: number;
+  received_amount?: number;
+  confirmations?: number;
+  required_confirmations?: number;
   expires_at?: string;
   created_at?: string;
   updated_at?: string;
 }
 
-/** Parameters for creating an invoice. */
+/** Parameters for creating an invoice.
+ *
+ * Omit `network` and `crypto_currency` for a flex invoice (customer picks
+ * crypto on the payment page). Supply both to lock the rate at creation.
+ */
 export interface CreateInvoiceParams {
   amount: number;
-  currency: string;
-  network: string;
-  description?: string;
+  currency?: string;
+  network?: string;
+  crypto_currency?: string;
+  merchant_order_id?: string;
   customer_email?: string;
+  customer_name?: string;
   callback_url?: string;
+  return_url?: string;
   metadata?: Record<string, unknown>;
-  expiry_minutes?: number;
 }
 
 /** A vendor payout. */
 export interface Payout {
   id: string;
-  amount: number;
-  currency: string;
   network: string;
-  destination: string;
+  currency: string;
   status: PayoutStatus;
+  gross_amount: number;
+  net_amount: number;
+  fee_amount: number;
+  nmc_amount?: number;
+  recipient_address: string;
+  reference_id?: string;
+  batch_id?: string;
   tx_hash?: string;
-  fee?: number;
-  metadata?: Record<string, unknown>;
+  error_message?: string;
   created_at?: string;
   completed_at?: string;
 }
@@ -60,9 +84,8 @@ export interface CreatePayoutParams {
   amount: number;
   currency: string;
   network: string;
-  destination: string;
-  metadata?: Record<string, unknown>;
-  callback_url?: string;
+  recipient_address: string;
+  reference_id?: string;
 }
 
 /** A deposit wallet. */

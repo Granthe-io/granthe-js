@@ -4,7 +4,11 @@ import type { CreateInvoiceParams, Invoice, ListParams, PaginatedList } from "..
 export class Invoices {
   constructor(private http: HttpClient) {}
 
-  /** Create a payment invoice. Returns an Invoice with wallet address and QR code URL. */
+  /** Create a payment invoice.
+   *
+   * Omit `network` and `crypto_currency` for a flex invoice (customer picks
+   * crypto on the payment page). Supply both to lock the rate at creation.
+   */
   async create(params: CreateInvoiceParams): Promise<Invoice> {
     return this.http.post<Invoice>("/invoices", params);
   }
