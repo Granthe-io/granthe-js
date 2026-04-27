@@ -9,7 +9,7 @@ import { Subscriptions } from "./resources/subscriptions";
 import { Teams } from "./resources/teams";
 import type { FlowConfig } from "./types";
 
-const DEFAULT_BASE_URL = "https://flow.vylth.com/api/flow";
+const DEFAULT_BASE_URL = "https://app.vylthflow.com/api/flow";
 const DEFAULT_TIMEOUT = 30_000;
 
 /**
