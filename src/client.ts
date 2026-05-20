@@ -13,7 +13,7 @@ const DEFAULT_BASE_URL = "https://app.vylthflow.com/api/flow";
 const DEFAULT_TIMEOUT = 30_000;
 
 /**
- * Vylth Flow client.
+ * Flow client.
  *
  * @example
  * ```ts

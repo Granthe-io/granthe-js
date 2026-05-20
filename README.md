@@ -1,6 +1,6 @@
 # @vylth/flow
 
-Official TypeScript SDK for **Vylth Flow** — self-custody crypto payment processing.
+Official TypeScript SDK for **Flow** — self-custody crypto payment processing.
 
 [![npm](https://img.shields.io/npm/v/@vylth/flow)](https://www.npmjs.com/package/@vylth/flow)
 

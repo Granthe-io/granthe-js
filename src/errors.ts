@@ -1,4 +1,4 @@
-/** Base error for all Vylth Flow SDK errors. */
+/** Base error for all Flow SDK errors. */
 export class FlowError extends Error {
   code: string | null;
   status: number | null;
