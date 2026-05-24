@@ -1,5 +1,5 @@
 {
-  "name": "@vylth/flow",
+  "name": "@granthe/flow",
   "version": "0.4.2",
   "description": "Official TypeScript SDK for Flow — self-custody crypto payment processing",
   "main": "dist/index.js",
@@ -32,13 +32,13 @@
     "vylth",
     "flow"
   ],
-  "author": "Vylth <dev@vylth.com>",
+  "author": "Vylth <dev@granthe.io>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/VYLTH/flow-js"
+    "url": "https://github.com/Granthe-io/granthe-js"
   },
-  "homepage": "https://app.vylthflow.com",
+  "homepage": "https://app.granthe.io",
   "devDependencies": {
     "@types/node": "^25.4.0",
     "tsup": "^8.0.0",

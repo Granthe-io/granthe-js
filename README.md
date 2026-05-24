@@ -1,19 +1,19 @@
-# @vylth/flow
+# @granthe/flow
 
 Official TypeScript SDK for **Flow** — self-custody crypto payment processing.
 
-[![npm](https://img.shields.io/npm/v/@vylth/flow)](https://www.npmjs.com/package/@vylth/flow)
+[![npm](https://img.shields.io/npm/v/@granthe/flow)](https://www.npmjs.com/package/@granthe/flow)
 
 ## Install
 
 ```bash
-npm install @vylth/flow
+npm install @granthe/flow
 ```
 
 ## Quick Start
 
 ```typescript
-import { Flow } from "@vylth/flow";
+import { Flow } from "@granthe/flow";
 
 const flow = new Flow({ apiKey: "vf_live_..." });
 
@@ -85,7 +85,7 @@ if (event.type === "invoice.paid") {
 ## Error Handling
 
 ```typescript
-import { Flow, AuthenticationError, RateLimitError, FlowError } from "@vylth/flow";
+import { Flow, AuthenticationError, RateLimitError, FlowError } from "@granthe/flow";
 
 try {
   await flow.invoices.create({ amount: 100, currency: "USDT", network: "tron" });

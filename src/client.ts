@@ -9,7 +9,7 @@ import { Subscriptions } from "./resources/subscriptions";
 import { Teams } from "./resources/teams";
 import type { FlowConfig } from "./types";
 
-const DEFAULT_BASE_URL = "https://app.vylthflow.com/api/flow";
+const DEFAULT_BASE_URL = "https://app.granthe.io/api/flow";
 const DEFAULT_TIMEOUT = 30_000;
 
 /**
@@ -17,7 +17,7 @@ const DEFAULT_TIMEOUT = 30_000;
  *
  * @example
  * ```ts
- * import { Flow } from "@vylth/flow";
+ * import { Flow } from "@granthe/flow";
  *
  * const flow = new Flow({ apiKey: "vf_live_..." });
  *
