@@ -1,7 +1,7 @@
 {
-  "name": "@granthe/flow",
-  "version": "0.4.2",
-  "description": "Official TypeScript SDK for Flow — self-custody crypto payment processing",
+  "name": "granthe",
+  "version": "0.5.0",
+  "description": "Official TypeScript SDK for Granthe — institutional liquidity rail for crypto settlement",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -27,12 +27,11 @@
     "payments",
     "bitcoin",
     "ethereum",
-    "self-custody",
+    "stablecoins",
     "payment-gateway",
-    "vylth",
-    "flow"
+    "granthe"
   ],
-  "author": "Vylth <dev@granthe.io>",
+  "author": "Granthe <dev@granthe.io>",
   "license": "MIT",
   "repository": {
     "type": "git",

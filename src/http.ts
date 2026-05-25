@@ -5,7 +5,7 @@
 
 import {
   AuthenticationError,
-  FlowError,
+  GrantheError,
   NotFoundError,
   RateLimitError,
   ServerError,
@@ -26,7 +26,7 @@ export class HttpClient {
     this.headers = {
       "X-API-Key": apiKey,
       "Content-Type": "application/json",
-      "User-Agent": "@granthe/flow/0.4.1",
+      "User-Agent": "granthe/0.4.1",
     };
     if (apiSecret) this.headers["X-API-Secret"] = apiSecret;
   }
@@ -82,7 +82,7 @@ export class HttpClient {
         if (response.status === 204) return null as T;
         return (await response.json()) as T;
       } catch (err) {
-        if (err instanceof FlowError) throw err;
+        if (err instanceof GrantheError) throw err;
         lastError = err as Error;
         if (attempt < MAX_RETRIES - 1) {
           await sleep(Math.pow(2, attempt) * 500);
@@ -91,7 +91,7 @@ export class HttpClient {
       }
     }
 
-    throw new FlowError(
+    throw new GrantheError(
       `Connection error: ${lastError?.message ?? "Unknown"}`,
       "network_error",
     );
@@ -143,7 +143,7 @@ async function throwForStatus(response: Response): Promise<never> {
     }
     default:
       if (response.status >= 500) throw new ServerError(message);
-      throw new FlowError(message, body.code as string | undefined, response.status);
+      throw new GrantheError(message, body.code as string | undefined, response.status);
   }
 }
 

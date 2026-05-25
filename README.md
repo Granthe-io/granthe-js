@@ -1,24 +1,24 @@
-# @granthe/flow
+# granthe
 
-Official TypeScript SDK for **Flow** — self-custody crypto payment processing.
+Official TypeScript SDK for Granthe — institutional liquidity rail for crypto settlement.
 
-[![npm](https://img.shields.io/npm/v/@granthe/flow)](https://www.npmjs.com/package/@granthe/flow)
+[![npm](https://img.shields.io/npm/v/granthe)](https://www.npmjs.com/package/granthe)
 
 ## Install
 
 ```bash
-npm install @granthe/flow
+npm install granthe
 ```
 
 ## Quick Start
 
 ```typescript
-import { Flow } from "@granthe/flow";
+import { Granthe } from "granthe";
 
-const flow = new Flow({ apiKey: "vf_live_..." });
+const granthe = new Granthe({ apiKey: "vf_live_..." });
 
 // Create a payment invoice
-const invoice = await flow.invoices.create({
+const invoice = await granthe.invoices.create({
   amount: 100,
   currency: "USDT",
   network: "tron",
@@ -27,7 +27,7 @@ const invoice = await flow.invoices.create({
 console.log(`Pay to: ${invoice.wallet_address}`);
 
 // Request a payout
-const payout = await flow.payouts.create({
+const payout = await granthe.payouts.create({
   amount: 50,
   currency: "USDT",
   network: "tron",
@@ -40,43 +40,43 @@ const payout = await flow.payouts.create({
 ### Invoices
 
 ```typescript
-await flow.invoices.create({ amount: 100, currency: "USDT", network: "tron" });
-await flow.invoices.get("inv_abc123");
-await flow.invoices.list({ status: "paid", page: 1, limit: 20 });
-await flow.invoices.cancel("inv_abc123");
+await granthe.invoices.create({ amount: 100, currency: "USDT", network: "tron" });
+await granthe.invoices.get("inv_abc123");
+await granthe.invoices.list({ status: "paid", page: 1, limit: 20 });
+await granthe.invoices.cancel("inv_abc123");
 ```
 
 ### Payouts
 
 ```typescript
-await flow.payouts.create({ amount: 50, currency: "USDT", network: "tron", destination: "TXyz..." });
-await flow.payouts.createBatch([...]);
-await flow.payouts.get("pout_abc123");
-await flow.payouts.list({ status: "completed" });
+await granthe.payouts.create({ amount: 50, currency: "USDT", network: "tron", destination: "TXyz..." });
+await granthe.payouts.createBatch([...]);
+await granthe.payouts.get("pout_abc123");
+await granthe.payouts.list({ status: "completed" });
 ```
 
 ### Wallets
 
 ```typescript
-await flow.wallets.generate("ethereum", "USDT");
-await flow.wallets.list({ network: "tron" });
-await flow.wallets.balance("wal_abc123");
+await granthe.wallets.generate("ethereum", "USDT");
+await granthe.wallets.list({ network: "tron" });
+await granthe.wallets.balance("wal_abc123");
 ```
 
 ### Swaps
 
 ```typescript
-const quote = await flow.swaps.quote("BTC", "USDT", 0.01);
-const swap = await flow.swaps.create("BTC", "USDT", 0.01);
+const quote = await granthe.swaps.quote("BTC", "USDT", 0.01);
+const swap = await granthe.swaps.create("BTC", "USDT", 0.01);
 ```
 
 ### Webhooks
 
 ```typescript
-const flow = new Flow({ apiKey: "vf_live_...", webhookSecret: "whsec_..." });
+const granthe = new Granthe({ apiKey: "vf_live_...", webhookSecret: "whsec_..." });
 
 // In your webhook handler:
-const event = await flow.webhooks.verify(rawBody, signature);
+const event = await granthe.webhooks.verify(rawBody, signature);
 if (event.type === "invoice.paid") {
   console.log("Invoice paid!", event.data);
 }
@@ -85,10 +85,10 @@ if (event.type === "invoice.paid") {
 ## Error Handling
 
 ```typescript
-import { Flow, AuthenticationError, RateLimitError, FlowError } from "@granthe/flow";
+import { Granthe, AuthenticationError, RateLimitError, GrantheError } from "granthe";
 
 try {
-  await flow.invoices.create({ amount: 100, currency: "USDT", network: "tron" });
+  await granthe.invoices.create({ amount: 100, currency: "USDT", network: "tron" });
 } catch (err) {
   if (err instanceof AuthenticationError) console.log("Bad API key");
   else if (err instanceof RateLimitError) console.log(`Retry after ${err.retryAfter}s`);

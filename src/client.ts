@@ -7,27 +7,27 @@ import { Webhooks } from "./resources/webhooks";
 import { PaymentLinks } from "./resources/payment-links";
 import { Subscriptions } from "./resources/subscriptions";
 import { Teams } from "./resources/teams";
-import type { FlowConfig } from "./types";
+import type { GrantheConfig } from "./types";
 
 const DEFAULT_BASE_URL = "https://app.granthe.io/api/flow";
 const DEFAULT_TIMEOUT = 30_000;
 
 /**
- * Flow client.
+ * Granthe client.
  *
  * @example
  * ```ts
- * import { Flow } from "@granthe/flow";
+ * import { Granthe } from "granthe";
  *
- * const flow = new Flow({ apiKey: "vf_live_..." });
+ * const granthe = new Granthe({ apiKey: "vf_live_..." });
  *
- * const invoice = await flow.invoices.create({
+ * const invoice = await granthe.invoices.create({
  *   amount: 100, currency: "USDT", network: "tron",
  * });
  * console.log(invoice.wallet_address);
  * ```
  */
-export class Flow {
+export class Granthe {
   readonly invoices: Invoices;
   readonly payouts: Payouts;
   readonly wallets: Wallets;
@@ -37,7 +37,7 @@ export class Flow {
   readonly subscriptions: Subscriptions;
   readonly teams: Teams;
 
-  constructor(config: FlowConfig) {
+  constructor(config: GrantheConfig) {
     if (!config.apiKey) {
       throw new Error("apiKey is required");
     }

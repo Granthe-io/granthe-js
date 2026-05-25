@@ -1,31 +1,31 @@
-/** Base error for all Flow SDK errors. */
-export class FlowError extends Error {
+/** Base error for all Granthe SDK errors. */
+export class GrantheError extends Error {
   code: string | null;
   status: number | null;
 
   constructor(message: string, code?: string, status?: number) {
     super(message);
-    this.name = "FlowError";
+    this.name = "GrantheError";
     this.code = code ?? null;
     this.status = status ?? null;
   }
 }
 
-export class AuthenticationError extends FlowError {
+export class AuthenticationError extends GrantheError {
   constructor(message = "Invalid or missing API key") {
     super(message, "authentication_error", 401);
     this.name = "AuthenticationError";
   }
 }
 
-export class NotFoundError extends FlowError {
+export class NotFoundError extends GrantheError {
   constructor(message = "Resource not found") {
     super(message, "not_found", 404);
     this.name = "NotFoundError";
   }
 }
 
-export class ValidationError extends FlowError {
+export class ValidationError extends GrantheError {
   errors: Record<string, string>[];
 
   constructor(message = "Validation error", errors: Record<string, string>[] = []) {
@@ -35,7 +35,7 @@ export class ValidationError extends FlowError {
   }
 }
 
-export class RateLimitError extends FlowError {
+export class RateLimitError extends GrantheError {
   retryAfter: number | null;
 
   constructor(message = "Rate limit exceeded", retryAfter?: number) {
@@ -45,14 +45,14 @@ export class RateLimitError extends FlowError {
   }
 }
 
-export class ServerError extends FlowError {
+export class ServerError extends GrantheError {
   constructor(message = "Internal server error") {
     super(message, "server_error", 500);
     this.name = "ServerError";
   }
 }
 
-export class InvalidSignatureError extends FlowError {
+export class InvalidSignatureError extends GrantheError {
   constructor(message = "Invalid webhook signature") {
     super(message, "invalid_signature");
     this.name = "InvalidSignatureError";

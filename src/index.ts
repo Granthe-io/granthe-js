@@ -1,7 +1,7 @@
-export { Flow } from "./client";
+export { Granthe } from "./client";
 
 export {
-  FlowError,
+  GrantheError,
   AuthenticationError,
   NotFoundError,
   ValidationError,
@@ -11,7 +11,7 @@ export {
 } from "./errors";
 
 export type {
-  FlowConfig,
+  GrantheConfig,
   Invoice,
   InvoiceStatus,
   CreateInvoiceParams,

@@ -148,8 +148,8 @@ export interface ListParams {
   network?: string;
 }
 
-/** Flow client configuration. */
-export interface FlowConfig {
+/** Granthe client configuration. */
+export interface GrantheConfig {
   apiKey: string;
   apiSecret?: string;
   webhookSecret?: string;
