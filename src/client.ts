@@ -6,28 +6,27 @@ import { Wallets } from "./resources/wallets";
 import { Webhooks } from "./resources/webhooks";
 import { PaymentLinks } from "./resources/payment-links";
 import { Subscriptions } from "./resources/subscriptions";
-import { Teams } from "./resources/teams";
-import type { GrantheConfig } from "./types";
+import type { DecaneConfig } from "./types";
 
-const DEFAULT_BASE_URL = "https://app.granthe.io/api/flow";
+const DEFAULT_BASE_URL = "https://api.decane.io/api/v1";
 const DEFAULT_TIMEOUT = 30_000;
 
 /**
- * Granthe client.
+ * Decane client.
  *
  * @example
  * ```ts
- * import { Granthe } from "granthe";
+ * import { Decane } from "decane-sdk";
  *
- * const granthe = new Granthe({ apiKey: "vf_live_..." });
+ * const decane = new Decane({ apiKey: "gr_..." });
  *
- * const invoice = await granthe.invoices.create({
+ * const invoice = await decane.invoices.create({
  *   amount: 100, currency: "USDT", network: "tron",
  * });
  * console.log(invoice.wallet_address);
  * ```
  */
-export class Granthe {
+export class Decane {
   readonly invoices: Invoices;
   readonly payouts: Payouts;
   readonly wallets: Wallets;
@@ -35,9 +34,8 @@ export class Granthe {
   readonly webhooks: Webhooks;
   readonly paymentLinks: PaymentLinks;
   readonly subscriptions: Subscriptions;
-  readonly teams: Teams;
 
-  constructor(config: GrantheConfig) {
+  constructor(config: DecaneConfig) {
     if (!config.apiKey) {
       throw new Error("apiKey is required");
     }
@@ -56,6 +54,5 @@ export class Granthe {
     this.webhooks = new Webhooks(config.webhookSecret ?? "");
     this.paymentLinks = new PaymentLinks(http);
     this.subscriptions = new Subscriptions(http);
-    this.teams = new Teams(http);
   }
 }

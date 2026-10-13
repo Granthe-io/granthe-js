@@ -1,5 +1,5 @@
 import type { HttpClient } from "../http";
-import type { CreateInvoiceParams, Invoice, ListParams, PaginatedList } from "../types";
+import type { CreateInvoiceParams, RequestOptions, Invoice, ListParams, PaginatedList } from "../types";
 
 export class Invoices {
   constructor(private http: HttpClient) {}
@@ -8,9 +8,12 @@ export class Invoices {
    *
    * Omit `network` and `crypto_currency` for a flex invoice (customer picks
    * crypto on the payment page). Supply both to lock the rate at creation.
+   *
+   * `options.idempotencyKey` is sent as the `Idempotency-Key` header. If you
+   * omit it, a random key is generated so automatic retries are safe.
    */
-  async create(params: CreateInvoiceParams): Promise<Invoice> {
-    return this.http.post<Invoice>("/invoices", params);
+  async create(params: CreateInvoiceParams, options?: RequestOptions): Promise<Invoice> {
+    return this.http.postIdempotent<Invoice>("/invoices", params, options?.idempotencyKey);
   }
 
   /** Get an invoice by ID. */

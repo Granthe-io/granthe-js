@@ -1,20 +1,33 @@
 import type { HttpClient } from "../http";
-import type { CreatePayoutParams, ListParams, PaginatedList, Payout } from "../types";
+import type { CreatePayoutParams, ListParams, PaginatedList, Payout, RequestOptions } from "../types";
 
 export class Payouts {
   constructor(private http: HttpClient) {}
 
-  /** Request a payout to an external wallet address. */
-  async create(params: CreatePayoutParams): Promise<Payout> {
-    return this.http.post<Payout>("/vendor/payout", params);
+  /**
+   * Request a payout to an external wallet address.
+   *
+   * `options.idempotencyKey` is sent as the `Idempotency-Key` header. If you
+   * omit it, a random key is generated so automatic retries are safe.
+   */
+  async create(params: CreatePayoutParams, options?: RequestOptions): Promise<Payout> {
+    return this.http.postIdempotent<Payout>("/vendor/payout", params, options?.idempotencyKey);
   }
 
-  /** Create multiple payouts in a single request. */
-  async createBatch(payouts: CreatePayoutParams[], referenceId?: string): Promise<Payout[]> {
-    const data = await this.http.post<{ payouts: Payout[] }>("/vendor/payout/batch", {
-      payouts,
-      ...(referenceId ? { reference_id: referenceId } : {}),
-    });
+  /** Create multiple payouts in a single request. Idempotency works as in `create`. */
+  async createBatch(
+    payouts: CreatePayoutParams[],
+    referenceId?: string,
+    options?: RequestOptions,
+  ): Promise<Payout[]> {
+    const data = await this.http.postIdempotent<{ payouts: Payout[] }>(
+      "/vendor/payout/batch",
+      {
+        payouts,
+        ...(referenceId ? { reference_id: referenceId } : {}),
+      },
+      options?.idempotencyKey,
+    );
     return Array.isArray(data) ? data : (data.payouts ?? []);
   }
 

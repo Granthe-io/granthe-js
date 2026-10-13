@@ -5,7 +5,7 @@
 
 import {
   AuthenticationError,
-  GrantheError,
+  DecaneError,
   NotFoundError,
   RateLimitError,
   ServerError,
@@ -26,7 +26,7 @@ export class HttpClient {
     this.headers = {
       "X-API-Key": apiKey,
       "Content-Type": "application/json",
-      "User-Agent": "granthe/0.4.1",
+      "User-Agent": "decane-js/0.8.0",
     };
     if (apiSecret) this.headers["X-API-Secret"] = apiSecret;
   }
@@ -34,6 +34,7 @@ export class HttpClient {
   async request<T = unknown>(method: string, path: string, options?: {
     body?: unknown;
     params?: Record<string, string | number | undefined>;
+    headers?: Record<string, string>;
   }): Promise<T> {
     let url = `${this.baseUrl}${path}`;
 
@@ -55,7 +56,7 @@ export class HttpClient {
 
         const response = await fetch(url, {
           method,
-          headers: this.headers,
+          headers: options?.headers ? { ...this.headers, ...options.headers } : this.headers,
           body: options?.body ? JSON.stringify(options.body) : undefined,
           signal: controller.signal,
         });
@@ -82,7 +83,7 @@ export class HttpClient {
         if (response.status === 204) return null as T;
         return (await response.json()) as T;
       } catch (err) {
-        if (err instanceof GrantheError) throw err;
+        if (err instanceof DecaneError) throw err;
         lastError = err as Error;
         if (attempt < MAX_RETRIES - 1) {
           await sleep(Math.pow(2, attempt) * 500);
@@ -91,7 +92,7 @@ export class HttpClient {
       }
     }
 
-    throw new GrantheError(
+    throw new DecaneError(
       `Connection error: ${lastError?.message ?? "Unknown"}`,
       "network_error",
     );
@@ -101,8 +102,16 @@ export class HttpClient {
     return this.request<T>("GET", path, { params });
   }
 
-  post<T = unknown>(path: string, body?: unknown): Promise<T> {
-    return this.request<T>("POST", path, { body });
+  post<T = unknown>(path: string, body?: unknown, headers?: Record<string, string>): Promise<T> {
+    return this.request<T>("POST", path, { body, headers });
+  }
+
+  /**
+   * POST with an Idempotency-Key header. If no key is given a random UUID v4
+   * is generated once, so the automatic retries in `request` reuse it.
+   */
+  postIdempotent<T = unknown>(path: string, body?: unknown, idempotencyKey?: string): Promise<T> {
+    return this.post<T>(path, body, { "Idempotency-Key": idempotencyKey ?? uuidv4() });
   }
 
   put<T = unknown>(path: string, body?: unknown): Promise<T> {
@@ -143,10 +152,22 @@ async function throwForStatus(response: Response): Promise<never> {
     }
     default:
       if (response.status >= 500) throw new ServerError(message);
-      throw new GrantheError(message, body.code as string | undefined, response.status);
+      throw new DecaneError(message, body.code as string | undefined, response.status);
   }
 }
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function uuidv4(): string {
+  const c = (globalThis as { crypto?: { randomUUID?: () => string; getRandomValues?: (a: Uint8Array) => Uint8Array } }).crypto;
+  if (c?.randomUUID) return c.randomUUID();
+  const b = new Uint8Array(16);
+  if (c?.getRandomValues) c.getRandomValues(b);
+  else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }

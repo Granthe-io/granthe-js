@@ -1,7 +1,7 @@
-export { Granthe } from "./client";
+export { Decane } from "./client";
 
 export {
-  GrantheError,
+  DecaneError,
   AuthenticationError,
   NotFoundError,
   ValidationError,
@@ -11,13 +11,14 @@ export {
 } from "./errors";
 
 export type {
-  GrantheConfig,
+  DecaneConfig,
   Invoice,
   InvoiceStatus,
   CreateInvoiceParams,
   Payout,
   PayoutStatus,
   CreatePayoutParams,
+  RequestOptions,
   Wallet,
   SwapQuote,
   Swap,

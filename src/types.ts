@@ -47,6 +47,12 @@ export interface Invoice {
  * Omit `network` and `crypto_currency` for a flex invoice (customer picks
  * crypto on the payment page). Supply both to lock the rate at creation.
  */
+/** Per-request options for create calls. */
+export interface RequestOptions {
+  /** Sent as the Idempotency-Key header (1-255 chars: letters, digits, . _ : -). Generated if omitted. */
+  idempotencyKey?: string;
+}
+
 export interface CreateInvoiceParams {
   amount: number;
   currency?: string;
@@ -148,8 +154,8 @@ export interface ListParams {
   network?: string;
 }
 
-/** Granthe client configuration. */
-export interface GrantheConfig {
+/** Decane client configuration. */
+export interface DecaneConfig {
   apiKey: string;
   apiSecret?: string;
   webhookSecret?: string;

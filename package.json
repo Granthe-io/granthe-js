@@ -1,7 +1,7 @@
 {
-  "name": "granthe",
-  "version": "0.5.0",
-  "description": "Official TypeScript SDK for Granthe — institutional liquidity rail for crypto settlement",
+  "name": "decane-sdk",
+  "version": "0.8.0",
+  "description": "Official TypeScript SDK for Decane — institutional liquidity rail for crypto settlement",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -29,15 +29,15 @@
     "ethereum",
     "stablecoins",
     "payment-gateway",
-    "granthe"
+    "decane"
   ],
-  "author": "Granthe <dev@granthe.io>",
+  "author": "Decane <dev@decane.io>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Granthe-io/granthe-js"
+    "url": "git+https://github.com/Decane-io/decane-js.git"
   },
-  "homepage": "https://app.granthe.io",
+  "homepage": "https://decane.io",
   "devDependencies": {
     "@types/node": "^25.4.0",
     "tsup": "^8.0.0",
